@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #e4ebe6;
+  --bg-elevated: #eef3ef;
+  --ink: #0d1b22;
+  --ink-muted: #3d4f58;
+  --forest: #1a5a48;
+  --forest-deep: #123d32;
+  --sky: #3a6b8c;
+  --mist: #c5d4cb;
+  --line: rgba(13, 27, 34, 0.12);
+  --glow-warm: rgba(196, 140, 70, 0.18);
+  --glow-cool: rgba(58, 107, 140, 0.16);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-sky: var(--sky);
+  --color-mist: var(--mist);
+  --color-line: var(--line);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--forest) 35%, transparent);
+  color: var(--ink);
+}
+
+.atmosphere {
+  background:
+    radial-gradient(ellipse 90% 60% at 8% 12%, var(--glow-warm), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 92% 18%, var(--glow-cool), transparent 50%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(26, 90, 72, 0.12), transparent 55%),
+    linear-gradient(165deg, #d8e2db 0%, #e4ebe6 38%, #dce6e0 72%, #cfdcd4 100%);
+}
+
+.atmosphere::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+.display {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ken {
+  from {
+    transform: scale(1.08) translateY(1%);
+  }
+  to {
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes draw-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade {
+  animation: fade-in 1s ease both;
+}
+
+.animate-ken {
+  animation: ken 8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-draw {
+  transform-origin: left;
+  animation: draw-line 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.delay-1 {
+  animation-delay: 0.12s;
+}
+.delay-2 {
+  animation-delay: 0.24s;
+}
+.delay-3 {
+  animation-delay: 0.36s;
+}
+.delay-4 {
+  animation-delay: 0.48s;
+}
+.delay-5 {
+  animation-delay: 0.6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-rise,
+  .animate-fade,
+  .animate-ken,
+  .animate-draw {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
