@@ -1,67 +1,118 @@
-import Image from "next/image";
 import { profile } from "@/data/cv";
 
 export function Hero() {
+  const parts = profile.name.split(" ");
+  const first = parts.slice(0, -1).join(" ");
+  const last = parts.at(-1) ?? "";
+
   return (
     <section
       id="top"
-      className="relative isolate min-h-[100svh] overflow-hidden"
+      className="hero relative isolate flex min-h-[100svh] items-end overflow-hidden sm:items-center"
     >
-      <div className="absolute inset-0 -z-10">
-        <Image
-          src="/arjun.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="animate-ken object-cover object-[62%_18%] sm:object-[70%_20%]"
-        />
-        <div className="absolute inset-0 bg-[linear-gradient(105deg,rgba(13,27,34,0.88)_0%,rgba(13,27,34,0.72)_38%,rgba(18,61,50,0.35)_62%,rgba(13,27,34,0.2)_100%)] sm:bg-[linear-gradient(100deg,rgba(13,27,34,0.9)_0%,rgba(13,27,34,0.78)_42%,rgba(18,61,50,0.28)_68%,transparent_100%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_40%,transparent_20%,rgba(13,27,34,0.45)_100%)]" />
+      <div aria-hidden className="hero-stage pointer-events-none absolute inset-0 -z-10">
+        <div className="hero-wash" />
+        <div className="hero-grid" />
+        <div className="hero-orb hero-orb-a" />
+        <div className="hero-orb hero-orb-b" />
+        <div className="hero-orb hero-orb-c" />
+
+        <div className="hero-mark-wrap">
+          <svg
+            className="hero-mark"
+            viewBox="0 0 640 640"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <g className="hero-spin-cw">
+              <circle
+                cx="320"
+                cy="320"
+                r="248"
+                stroke="rgba(26, 90, 72, 0.35)"
+                strokeWidth="1.25"
+              />
+              <circle cx="320" cy="72" r="6" fill="var(--forest)" opacity="0.7" />
+              <circle cx="568" cy="320" r="6" fill="var(--forest)" opacity="0.7" />
+              <circle cx="320" cy="568" r="6" fill="var(--forest)" opacity="0.7" />
+              <circle cx="72" cy="320" r="6" fill="var(--forest)" opacity="0.7" />
+            </g>
+            <g className="hero-spin-ccw">
+              <circle
+                cx="320"
+                cy="320"
+                r="168"
+                stroke="rgba(58, 107, 140, 0.3)"
+                strokeWidth="1.25"
+                strokeDasharray="18 14"
+              />
+            </g>
+            <circle
+              cx="320"
+              cy="320"
+              r="72"
+              stroke="rgba(26, 90, 72, 0.55)"
+              strokeWidth="1.25"
+              fill="rgba(159, 212, 191, 0.12)"
+            />
+            <path
+              d="M320 48v544M48 320h544"
+              stroke="rgba(13, 27, 34, 0.12)"
+              strokeWidth="1"
+              strokeLinecap="round"
+            />
+            <path
+              d="M152 152l336 336M488 152L152 488"
+              stroke="rgba(13, 27, 34, 0.06)"
+              strokeWidth="1"
+              strokeLinecap="round"
+            />
+          </svg>
+        </div>
+
+        <p className="hero-watermark display">{profile.shortName}</p>
       </div>
 
-      <div className="relative mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-end px-5 pb-16 pt-28 sm:justify-center sm:px-8 sm:pb-24 sm:pt-32">
-        <div className="max-w-xl text-[#f3f6f4]">
-          <p className="animate-rise delay-1 mb-5 text-[0.75rem] font-medium tracking-[0.22em] text-[#c5d4cb] uppercase">
+      <div className="relative mx-auto w-full max-w-6xl px-5 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-32">
+        <div className="max-w-3xl">
+          <p className="animate-rise delay-1 mb-6 inline-flex items-center gap-3 text-[0.75rem] font-medium tracking-[0.22em] text-forest uppercase">
+            <span className="hero-pulse h-1.5 w-1.5 rounded-[1px] bg-forest" />
             {profile.location}
           </p>
 
-          <h1 className="display animate-rise delay-2 text-[clamp(2.75rem,9vw,5.5rem)] leading-[0.92] font-semibold tracking-[-0.03em]">
-            {profile.name.split(" ").slice(0, 2).join(" ")}
-            <br />
-            <span className="text-[#9fd4bf]">
-              {profile.name.split(" ").slice(2).join(" ")}
-            </span>
+          <h1 className="display animate-rise delay-2 text-[clamp(3.2rem,11vw,6.75rem)] leading-[0.9] font-semibold tracking-[-0.04em] text-ink">
+            <span className="block">{first}</span>
+            <span className="mt-1 block text-forest sm:mt-2">{last}</span>
           </h1>
 
-          <p className="animate-rise delay-3 mt-6 max-w-md text-lg leading-relaxed text-[#d5e0da] sm:text-xl">
+          <div className="animate-rise delay-3 mt-8 h-px w-24 origin-left animate-draw bg-forest/50" />
+
+          <p className="animate-rise delay-3 mt-8 max-w-lg text-xl leading-snug font-medium tracking-tight text-ink sm:text-2xl">
             {profile.title}
-            <span className="mx-2 text-[#7aa892]">·</span>
+            <span className="mx-2 text-forest/50">/</span>
             {profile.focus}
           </p>
 
-          <p className="animate-rise delay-4 mt-4 max-w-md text-base leading-relaxed text-[#b7c7bf]">
+          <p className="animate-rise delay-4 mt-4 max-w-md text-base leading-relaxed text-ink-muted sm:text-lg">
             {profile.heroLine}
           </p>
 
-          <div className="animate-rise delay-5 mt-10 flex flex-wrap items-center gap-4">
+          <div className="animate-rise delay-5 mt-10 flex flex-wrap items-center gap-3 sm:gap-4">
             <a
               href="#work"
-              className="inline-flex items-center justify-center bg-[#9fd4bf] px-6 py-3.5 text-[0.8rem] font-semibold tracking-[0.14em] text-ink uppercase transition-[background,transform] duration-300 hover:bg-[#b8e4d0] hover:translate-y-[-1px]"
+              className="inline-flex items-center justify-center bg-forest px-6 py-3.5 text-[0.8rem] font-semibold tracking-[0.14em] text-[#f3f6f4] uppercase transition-[background,transform] duration-300 hover:bg-forest-deep hover:translate-y-[-1px]"
             >
               View work
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center justify-center border border-[rgba(243,246,244,0.35)] px-6 py-3.5 text-[0.8rem] font-semibold tracking-[0.14em] text-[#f3f6f4] uppercase transition-[border-color,background] duration-300 hover:border-[#9fd4bf] hover:bg-[rgba(159,212,191,0.08)]"
+              className="inline-flex items-center justify-center border border-ink/15 bg-[rgba(255,255,255,0.28)] px-6 py-3.5 text-[0.8rem] font-semibold tracking-[0.14em] text-ink uppercase backdrop-blur-sm transition-[border-color,background,transform] duration-300 hover:border-forest/40 hover:bg-[rgba(255,255,255,0.5)] hover:translate-y-[-1px]"
             >
               Get in touch
             </a>
           </div>
         </div>
       </div>
-
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[var(--bg)] to-transparent" />
     </section>
   );
 }
