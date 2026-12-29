@@ -21,8 +21,15 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ```bash
 npm run build
-npm start
 ```
+
+This writes a static site to `out/`. GitHub Pages has no Node server, so the app is exported as HTML, CSS, and JavaScript (`output: "export"`). `next start` is not used.
+
+## GitHub Pages
+
+Pushes to `master` deploy through [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml). In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.
+
+This repository publishes as a project site, so the live URL is [https://arz-zun.github.io/portfolio/](https://arz-zun.github.io/portfolio/). The workflow reads that subpath from GitHub and sets `NEXT_PUBLIC_BASE_PATH` for the build. A local `npm run dev` stays at the site root.
 
 ## Content
 

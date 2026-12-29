@@ -1,4 +1,5 @@
 import { profile } from "@/data/cv";
+import { publicPath } from "@/lib/paths";
 
 export function Contact() {
   return (
@@ -34,7 +35,7 @@ export function Contact() {
             {profile.phone}
           </a>
           <a
-            href="/Arjun_Chaudhary_CV.pdf"
+            href={publicPath("/Arjun_Chaudhary_CV.pdf")}
             download
             className="inline-flex w-fit items-center justify-center border border-[rgba(159,212,191,0.4)] px-6 py-3.5 text-[0.8rem] font-semibold tracking-[0.14em] text-[#9fd4bf] uppercase transition-[background,border-color,color] duration-300 hover:border-[#9fd4bf] hover:bg-[#9fd4bf] hover:text-ink"
           >

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { profile } from "@/data/cv";
+import { publicPath } from "@/lib/paths";
 
 const links = [
   { href: "#work", label: "Work" },
@@ -57,7 +58,7 @@ export function Header() {
             </a>
           ))}
           <a
-            href="/Arjun_Chaudhary_CV.pdf"
+            href={publicPath("/Arjun_Chaudhary_CV.pdf")}
             download
             className="text-[0.8rem] font-semibold tracking-[0.12em] text-forest uppercase transition-colors hover:text-forest-deep"
           >
@@ -110,7 +111,7 @@ export function Header() {
             </a>
           ))}
           <a
-            href="/Arjun_Chaudhary_CV.pdf"
+            href={publicPath("/Arjun_Chaudhary_CV.pdf")}
             download
             onClick={() => setOpen(false)}
             className="display text-3xl font-semibold tracking-tight text-forest"
